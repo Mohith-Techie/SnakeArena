@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="p5.js"></script>
+    <!-- <script src="p5.sound.min.js"></script> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta charset="utf-8">
+
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        touch-action: none;
+        overscroll-behavior: none;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+
+    <title>Snake Arena</title>
+
+  </head>
+  <body onbeforeunload="return confirmLeave()">
+    <script src="Snake.js"></script>
+    <script src="sketch.js"></script>
+    <script>
+      function confirmLeave() {
+        // return "Are you sure you want to leave the game?";
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Snake Arena</title>
+</head>
+<body>
+    <h1>Snake Arena</h1>
+    <div id="container">
+        <div id="form">
+            <input id="name_input" type="text" placeholder="Enter name" maxlength="13" autofocus>
+            <button id="play_button" onclick="play_game()">Play</button>
+        </div>
+        <p id="errorMsg">Enter a name!</p>
+        <div id="touchDetection">
+            <div id="hasTouch-div">
+                <input id="hasTouch" type="radio" name="touchDetection">Touch Screen
+            </div>
+            <div id="noTouch-div">
+                <input id="noTouch" type="radio" name="touchDetection">Mouse/Trackpad
+            </div>
+            <div id="keyboard-div">
+                <input id="keyboard" type="radio" name="touchDetection">Keyboard
+            </div>
+        </div>
+    </div>
+    <div id="instructions-container">
+        <h2>How To Play</h2>
+        <p><strong>Objective:</strong> Navigate the arena and consume orbs to increase your mass. Survive as long as possible and dominate the leaderboard.</p>
+        <p><strong>Combat:</strong> Eliminate opponents by forcing their head to collide with your body. You may safely cross your own body. Upon defeating an enemy, consume their remaining energy orbs to rapidly expand your mass.</p>
+        <p><strong>Mechanics:</strong> Utilize the speed boost to outmaneuver rivals and intercept their path. <em>Warning:</em> Boosting consumes your own mass, leaving a trail of orbs behind. A strategic tactic is to trail a boosting opponent to collect their discarded energy.</p>
+        <p><strong>Controls:</strong> <br>
+           • <em>Mouse/Trackpad:</em> Cursor dictates direction; Click and hold to boost.<br>
+           • <em>Keyboard:</em> WASD or Arrow Keys to steer; Spacebar to boost.<br>
+           • <em>Touch Screen:</em> Tap or drag anywhere to steer; Press the on-screen BOOST button to accelerate.</p>
+        <p style="color: #00d2ff; text-align: center; margin-top: 20px; font-weight: 600;">To enter the same arena as your friends, click 'Play' simultaneously!</p>
+    </div>
+    <div id="hidden"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let para = new URLSearchParams(window.location.search);
+            let name_ = para.get("slpnm");
+            if (!name_) {
+                name_ = "";
+            }
+            document.querySelector("#name_input").value = name_;
+            let isTouch = para.get("td") == "true" ? true : false;
+            if (para.get("td") && para.get("td") != "") {
+                document.querySelector("#hasTouch").checked = isTouch;
+                document.querySelector("#noTouch").checked = !isTouch;
+            }
+        });
+        document.querySelector("#name_input").addEventListener("keydown", (e) => {
+            if (e.key == "Enter") {
+                e.preventDefault();
+                play_game();
+            }
+        });
+
+        if ("ontouchstart" in document.documentElement) {
+            document.querySelector("#hasTouch").checked = true;
+        } else {
+            document.querySelector("#noTouch").checked = true;
+        }
+
+        document.querySelector("#hasTouch-div").addEventListener("click", (event) => {
+            document.querySelector("#hasTouch").checked = true;
+        });
+        document.querySelector("#noTouch-div").addEventListener("click", (event) => {
+            document.querySelector("#noTouch").checked = true;
+        });
+        document.querySelector("#keyboard-div").addEventListener("click", (event) => {
+            document.querySelector("#keyboard").checked = true;
+        });
+
+        document.querySelector("#name_input").addEventListener("input", () => {
+            if ((document.querySelector("#name_input").value == "" || document.querySelector("#name_input").value == " " 
+              || document.querySelector("#name_input").value == "  ") && document.querySelector("#name_input") == document.activeElement) {
+                document.querySelector("#errorMsg").style.display = "block";
+            } else {
+                document.querySelector("#errorMsg").style.display = "none";
+            }
+        });
+        document.querySelector("#name_input").addEventListener("focusout", () => {
+            document.querySelector("#errorMsg").style.display = "none";
+        });
+
+
+        function play_game() {
+            let name = document.querySelector("#name_input").value;
+            let isTouch = document.querySelector("#hasTouch").checked;
+            if (!name || name == undefined || name == null || name == "" || name == " " || name == "  ") {
+                document.querySelector("#errorMsg").style.display = "block";
+            } else {
+                document.querySelector("#errorMsg").style.display = "none";
+                let para = new URLSearchParams();
+                para.append("slpnm", name);
+                para.append("td", `${isTouch}`);
+                location.href = "game.html?" + para.toString();
+            }
+        }
+        // for disabling back button
+        (function (global) {
+
+            if(typeof (global) === "undefined") {
+                throw new Error("window is undefined");
+            }
+
+            var _hash = "!";
+            var noBackPlease = function () {
+                global.location.href += "#";
+
+                // Making sure we have the fruit available for juice (^__^)
+                global.setTimeout(function () {
+                    global.location.href += "!";
+                }, 50);
+            };
+
+            global.onhashchange = function () {
+                if (global.location.hash !== _hash) {
+                    global.location.hash = _hash;
+                }
+            };
+
+            global.onload = function () {
+                noBackPlease();
+
+                // Disables backspace on page except on input fields and textarea..
+                document.body.onkeydown = function (e) {
+                    var elm = e.target.nodeName.toLowerCase();
+                    if (e.which === 8 && (elm !== 'input' && elm  !== 'textarea')) {
+                        e.preventDefault();
+                    }
+                    // Stopping the event bubbling up the DOM tree...
+                    e.stopPropagation();
+                };
+            }
+        })(window);
+
+        history.pushState(null, null, null);
+        window.addEventListener('popstate', function () {
+            history.pushState(null, null, null);
+        });
+        // to disable back button
+    </script>
+</body>
+</html>

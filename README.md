@@ -1,0 +1,24 @@
+# Snake Arena (LAN Multiplayer)
+
+This game has been configured to support local area network (LAN) multiplayer. You can play with anyone connected to the same Wi-Fi router.
+
+## How to play over LAN:
+
+1. **Find your IPv4 address**:
+   - Open Command Prompt and type `ipconfig`.
+   - Look for the `IPv4 Address` under your active network adapter (e.g., `192.168.1.5`).
+
+2. **Start the server**:
+   - Run the game server normally (`npm start` or `node server.js`). 
+   - The server listens on `0.0.0.0`, meaning it accepts connections from both localhost and external LAN IP addresses.
+
+3. **Connect from other devices**:
+   - Give your friends the IP address you found in step 1, along with the port.
+   - They should open their browser and visit: `http://192.168.x.x:3000` (Replace with your actual IP address).
+   - They will immediately load the game and connect to the same server!
+
+## Troubleshooting / Windows Firewall
+If your friends cannot load the page, Windows Firewall is likely blocking incoming connections to Node.js. 
+To fix this:
+- When prompted by Windows Security Alert, check the box to allow Node.js to communicate on Private networks.
+- Or, manually go to **Windows Defender Firewall > Allow an app or feature through Windows Defender Firewall** and ensure **Node.js** is checked for Private/Public networks.
