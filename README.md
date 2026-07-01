@@ -1,24 +1,133 @@
-# Snake Arena (LAN Multiplayer)
+# Snake Arena
 
-This game has been configured to support local area network (LAN) multiplayer. You can play with anyone connected to the same Wi-Fi router.
+A real-time multiplayer Snake game built with Node.js, Express, Socket.IO, and p5.js. Players can compete over a Local Area Network (LAN) with synchronized gameplay, collision detection, and live score updates.
 
-## How to play over LAN:
+## Features
 
-1. **Find your IPv4 address**:
-   - Open Command Prompt and type `ipconfig`.
-   - Look for the `IPv4 Address` under your active network adapter (e.g., `192.168.1.5`).
+- Real-time multiplayer gameplay
+- LAN multiplayer support
+- Live game synchronization using Socket.IO
+- Classic Snake mechanics
+- Score tracking
+- Cross-device gameplay through a web browser
 
-2. **Start the server**:
-   - Run the game server normally (`npm start` or `node server.js`). 
-   - The server listens on `0.0.0.0`, meaning it accepts connections from both localhost and external LAN IP addresses.
+## Tech Stack
 
-3. **Connect from other devices**:
-   - Give your friends the IP address you found in step 1, along with the port.
-   - They should open their browser and visit: `http://192.168.x.x:3000` (Replace with your actual IP address).
-   - They will immediately load the game and connect to the same server!
+- Node.js
+- Express.js
+- Socket.IO
+- JavaScript
+- HTML5
+- CSS3
+- p5.js
 
-## Troubleshooting / Windows Firewall
-If your friends cannot load the page, Windows Firewall is likely blocking incoming connections to Node.js. 
-To fix this:
-- When prompted by Windows Security Alert, check the box to allow Node.js to communicate on Private networks.
-- Or, manually go to **Windows Defender Firewall > Allow an app or feature through Windows Defender Firewall** and ensure **Node.js** is checked for Private/Public networks.
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Mohith-Techie/SnakeArena.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd SnakeArena
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the server:
+
+```bash
+npm start
+```
+
+or
+
+```bash
+node server.js
+```
+
+## LAN Multiplayer Setup
+
+### Step 1: Find your IPv4 Address
+
+Open Command Prompt and run:
+
+```bash
+ipconfig
+```
+
+Copy your IPv4 address (for example, `192.168.1.5`).
+
+### Step 2: Start the Server
+
+Run:
+
+```bash
+npm start
+```
+
+The server listens on:
+
+```
+0.0.0.0:3000
+```
+
+### Step 3: Connect from Another Device
+
+Connect both devices to the same Wi-Fi network.
+
+Open the following URL in a browser:
+
+```
+http://YOUR-IP:3000
+```
+
+Example:
+
+```
+http://192.168.1.5:3000
+```
+
+## Windows Firewall
+
+If other devices cannot connect:
+
+- Allow Node.js through Windows Defender Firewall.
+- Enable access on Private Networks.
+
+## Project Structure
+
+```
+SnakeArena/
+│
+├── public/
+│   ├── index.html
+│   ├── game.html
+│   ├── Snake.js
+│   ├── sketch.js
+│   └── style.css
+│
+├── server.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## Future Improvements
+
+- Online multiplayer
+- Matchmaking system
+- Power-ups
+- Global leaderboard
+- Mobile controls
+
+## License
+
+This project is licensed under the MIT License.
