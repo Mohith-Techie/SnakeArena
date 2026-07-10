@@ -9,7 +9,7 @@ This game has been configured to support local area network (LAN) multiplayer. Y
    - Look for the `IPv4 Address` under your active network adapter (e.g., `192.168.1.5`).
 
 2. **Start the server**:
-   - Run the game server normally (`npm start` or `node server.js`). 
+   - Run the game server normally (`npm start` or `node server.js`).
    - The server listens on `0.0.0.0`, meaning it accepts connections from both localhost and external LAN IP addresses.
 
 3. **Connect from other devices**:
@@ -18,7 +18,29 @@ This game has been configured to support local area network (LAN) multiplayer. Y
    - They will immediately load the game and connect to the same server!
 
 ## Troubleshooting / Windows Firewall
-If your friends cannot load the page, Windows Firewall is likely blocking incoming connections to Node.js. 
+
+If your friends cannot load the page, Windows Firewall is likely blocking incoming connections to Node.js.
 To fix this:
+
 - When prompted by Windows Security Alert, check the box to allow Node.js to communicate on Private networks.
 - Or, manually go to **Windows Defender Firewall > Allow an app or feature through Windows Defender Firewall** and ensure **Node.js** is checked for Private/Public networks.
+
+---
+
+## Screenshots
+
+### Home Screen
+
+![Home Screen](<screenshots/Screenshot%20(155).png>)
+
+### Gameplay
+
+![Gameplay](<screenshots/Screenshot%20(156).png>)
+
+### Leaderboard
+
+![Leaderboard](<screenshots/Screenshot%20(157).png>)
+
+### Multiplayer
+
+![Multiplayer](<screenshots/Screenshot%20(158).png>)
