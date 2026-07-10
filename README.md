@@ -1,3 +1,28 @@
+# Snake Arena
+
+A real-time multiplayer Snake game built with Node.js, Express, Socket.IO, and p5.js. Players can compete over a Local Area Network (LAN) with synchronized gameplay, collision detection, and live score updates.
+
+## Features
+
+- Real-time multiplayer gameplay
+- LAN multiplayer support
+- Live game synchronization using Socket.IO
+- Classic Snake mechanics
+- Score tracking
+- Cross-device gameplay through a web browser
+
+## Tech Stack
+
+- Node.js
+- Express.js
+- Socket.IO
+- JavaScript
+- HTML5
+- CSS3
+- p5.js
+
+---
+
 # Snake Arena (LAN Multiplayer)
 
 This game has been configured to support local area network (LAN) multiplayer. You can play with anyone connected to the same Wi-Fi router.
